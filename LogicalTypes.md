@@ -1138,6 +1138,9 @@ optional group embedding (FINITE_VECTOR(768)) {
 
 Every non-null vector must contain exactly `num_elements` elements.
 Because `num_elements` is greater than zero, a non-null vector cannot be empty.
+Vectors must not span pages, even when doing so would be allowed for a `LIST`
+(e.g. V1 pages with no page indexes). Thus all vector pages must begin on a row
+boundary.
 
 ## UNKNOWN (always null)
 
